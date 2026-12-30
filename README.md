@@ -44,6 +44,7 @@ Data belongs to the home-screen app, separately from Safari. Use **Settings → 
 | Dinner rotation, Sunday prep list, psyllium rules, protein cheat sheet, daily targets | `PLAN` in `data/seed.js` |
 | Calendar reminders (titles and times) | `REMINDERS` in `data/seed.js` |
 | Encouraging lines and RSV-2CE verses | `data/motivation.js` (keep verse wording exact, under 500 verses). Every verse and saint quote is listed in `VERSES.md` |
+| Form clips behind "Show me how" | `MEDIA` in `data/media.js`. New clip files also go in the `ASSETS` list in `sw.js` so they work offline |
 | Saint of the month, Bible books, RSV-2CE notice | `data/faith.js` |
 
 `PLAN`, `REMINDERS` and the motivation list are read live, so a push is all it takes. `SEED` is copied onto the phone on first run; after changing it, tap **Settings → Reload plan from seed file** to apply it. That replaces your in-app plan (extras, workouts) and keeps your goals and everything you have logged.
@@ -60,6 +61,8 @@ css/app.css             styles, light and dark
 data/seed.js            the plan (edit this)
 data/motivation.js      quotes and verses (edit this)
 data/faith.js           saints, Bible books, RSV-2CE notice
+data/media.js           which form clip belongs to which exercise
+media/exercises/        form clips and their licences
 js/store.js             saving, export, import, data upgrades
 js/logic.js             day type, the six daily taps, badges, pace
 js/score.js             month, quarter and year scorecards

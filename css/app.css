@@ -358,3 +358,12 @@ ul.bullets li, ol.steps li { padding: 5px 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Exercise form clips. The panel stays light in dark mode so black weights show up. */
+.how {
+  display: block; margin: -6px 0 6px 48px; padding: 10px 12px; min-height: 44px;
+  border: 0; background: none; color: var(--accent); font: inherit; font-size: 15px; font-weight: 600;
+}
+.clip { margin: 0 18px 14px; }
+.clip img { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; border-radius: 14px; background: #eef1ee; }
+.clip figcaption { max-width: 320px; margin: 8px auto 0; font-size: 14px; color: var(--muted); }

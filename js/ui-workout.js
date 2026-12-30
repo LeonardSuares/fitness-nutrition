@@ -4,12 +4,28 @@ import {
   todayISO, planFor, workoutById, getDay, checklistFor, defaultSize, shouldSuggest, lastEntry,
   motivation, addDays, fmtDate, SIZES, SIZE_LABEL,
 } from './logic.js';
+import { MEDIA } from '../data/media.js';
 
 const FIELD = {
   minutes: { label: 'Minutes', step: '1' },
   distance: { label: 'Distance (km)', step: '0.1' },
   steps: { label: 'Steps', step: '100' },
 };
+
+// Exercises whose form clip is open. Not saved: clips start closed each time.
+const openClips = new Set();
+
+function clipFor(x) {
+  const m = MEDIA[x.id];
+  if (!m) return '';
+  const open = openClips.has(x.id);
+  return `
+        <button class="how" data-act="clip" data-id="${esc(x.id)}" aria-expanded="${open}" aria-label="${open ? 'Hide' : 'Show me how'}: ${esc(x.name)}">${open ? 'Hide' : 'Show me how'}</button>
+        ${open ? `<figure class="clip">
+          <img src="media/exercises/${esc(m.clip)}.webp" width="400" height="400" alt="Animation of ${esc(x.name)}">
+          ${m.note ? `<figcaption>${esc(m.note)}</figcaption>` : ''}
+        </figure>` : ''}`;
+}
 
 function newDraft(workoutId) {
   const d = todayISO();
@@ -68,7 +84,7 @@ export function render() {
         <button class="row ${dr.ticks[x.id] ? 'done' : ''}" data-act="tick" data-id="${esc(x.id)}" aria-pressed="${!!dr.ticks[x.id]}">
           <span class="box" aria-hidden="true"></span>
           <span class="row-text"><span class="lbl">${esc(x.name)}</span><span class="cue">${esc(x.cue || '')}</span></span>
-        </button>
+        </button>${clipFor(x)}
         ${x.track === 'weight' ? `
         <label class="opt">Weight (lb), optional
           <input type="number" inputmode="decimal" step="2.5" min="0" data-chg="entry" data-key="${esc(x.id)}"
@@ -128,6 +144,11 @@ export const actions = {
     const dr = draft();
     if (dr.ticks[el.dataset.id]) delete dr.ticks[el.dataset.id]; else dr.ticks[el.dataset.id] = true;
     save(); rerender();
+  },
+  clip(el) {
+    const { id } = el.dataset;
+    if (!openClips.delete(id)) openClips.add(id);
+    rerender();
   },
   round() { const dr = draft(); dr.rounds++; dr.ticks = {}; save(); rerender(); },
   roundBack() { const dr = draft(); dr.rounds = Math.max(0, dr.rounds - 1); save(); rerender(); },
