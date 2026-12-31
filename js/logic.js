@@ -70,7 +70,7 @@ export function checklistFor(S, date) {
       it.link = 'workout';
       if (plan.office) {
         if (!plan.bonus) continue;
-        it.label = `Optional bonus: 1 round of ${plan.bonus.name.toLowerCase()}`;
+        it.label = `Optional bonus: ${plan.bonus.name.toLowerCase()}`;
         it.optional = true;
         it.workoutId = plan.bonus.id;
       } else if (plan.workout && plan.workout.kind !== 'walk') {

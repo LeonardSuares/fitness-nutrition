@@ -233,7 +233,7 @@ function plan() {
       <select data-chg="planDay" data-d="${d}">${opts(S.config.weeklyPlan[d]?.workout)}</select>
     </label>`).join('');
   return `${back('Weekly plan')}
-    <p class="muted pad">This is the plan for days you are not at the office. An office day is always a walk, with one kettlebell round as an optional bonus.</p>
+    <p class="muted pad">This is the plan for days you are not at the office. An office day is always a walk, with ${esc(S.config.workouts.find((w) => w.id === S.config.officeBonus)?.name.toLowerCase() || 'any workout')} as an optional bonus.</p>
     <section class="card fields">${rows}</section>`;
 }
 
@@ -282,18 +282,24 @@ function reminders() {
     <label class="switch remind"><input type="checkbox" data-chg="remind" data-id="${esc(r.id)}" ${skipped.has(r.id) ? '' : 'checked'}>
       <span><strong>${esc(r.title)}</strong><br><span class="muted">${esc(r.when)}</span></span></label>`).join('');
   return `${back('Reminders')}
-    <p class="muted pad">These go into your iPhone Calendar as repeating events with alerts. No notifications come from this app itself.</p>
+    <section class="card">
+      <h2>Easiest: one daily check-in</h2>
+      <p>Say this to Siri:</p>
+      <p><strong>“Remind me to check in on Steady every day at 8:30 p.m.”</strong></p>
+      <p class="muted">When it pops up, open Steady from its home screen icon and tick off your day. To change it later, open the Reminders app.</p>
+    </section>
+    <p class="muted pad">Want more? These can go into your iPhone Calendar as repeating events with alerts. Some iPhones will not open the calendar file, so the check-in above is the dependable choice.</p>
     <section class="card">${rows}</section>
     <button class="btn primary big-btn" data-act="ics">Add reminders to my calendar</button>
     <section class="card">
       <h2>How it works</h2>
       <ol class="steps">
-        <li>Tap the button, then choose <strong>Calendar</strong> in the share sheet.</li>
-        <li>Tap <strong>Add All</strong> and pick a calendar.</li>
+        <li>Tap the button, then choose <strong>Calendar</strong> in the share sheet, if it is there.</li>
+        <li>Add the events and pick a calendar.</li>
         <li>To change or stop one later, edit it in the Calendar app and choose “All Future Events”.</li>
       </ol>
       <h2>If the button does not work</h2>
-      <p class="muted">Open the Reminders app, tap New Reminder, type the title, then tap ⓘ → Date and Time → Repeat, using the titles and times listed above.</p>
+      <p class="muted">Tell Siri each one you want, in the same way: “Remind me to”, then what, which days and what time.</p>
     </section>`;
 }
 

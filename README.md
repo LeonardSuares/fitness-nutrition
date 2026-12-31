@@ -51,7 +51,7 @@ Data belongs to the home-screen app, separately from Safari. Use **Settings → 
 
 ## Reminders
 
-**Settings → Reminders** builds a calendar file of repeating events with alerts. On the iPhone it opens the share sheet; choose Calendar, then Add All. The app itself sends no notifications.
+The dependable way is one daily check-in through Siri; the wording is at the top of **Settings → Reminders**. The same page also builds a calendar file of repeating events with alerts. On the iPhone it opens the share sheet; choose Calendar, then Add All. The app itself sends no notifications.
 
 ## Layout
 

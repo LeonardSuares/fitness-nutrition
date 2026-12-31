@@ -67,18 +67,18 @@ export const SEED = {
   motivation: { quotes: true, verses: true, saint: true, season: true },
 
   // What an office day asks for: a walk, plus an optional bonus workout.
-  officeBonus: 'kettlebell',
+  officeBonus: 'bike',
 
   // Session for each day when it is NOT an office day. workout: id from
   // `workouts` below, or null with rest: true for a rest day.
   weeklyPlan: [
     { workout: null, rest: true },   // Sunday: long walk on the checklist, prep, rest
-    { workout: 'kettlebell' },       // Monday (if working from home)
+    { workout: 'dumbbell' },         // Monday (if working from home)
     { workout: 'bike' },             // Tuesday (if working from home)
-    { workout: 'kettlebell' },       // Wednesday (if working from home)
-    { workout: 'kettlebell' },       // Thursday
+    { workout: 'dumbbell' },         // Wednesday (if working from home)
+    { workout: 'dumbbell' },         // Thursday
     { workout: 'bike' },             // Friday
-    { workout: 'barbell' },          // Saturday (long walk is on the checklist too)
+    { workout: 'dumbbell' },         // Saturday (long walk is on the checklist too)
   ],
 
   // Extras: the optional items, collapsed on Today under the six daily taps
@@ -90,23 +90,26 @@ export const SEED = {
   checklists: {
     home: [
       { id: 'supps', time: '7:30', label: 'Multivitamin + CoQ10' },
+      { id: 'creatine', time: '7:30', label: 'Creatine 5 g in a full glass of water' },
       { id: 'walk', time: '12:10', label: 'Walk', kind: 'walk' },
       { id: 'snack', time: '3:00', label: 'Snack: curd and fruit, roasted chana, or a boiled egg' },
-      { id: 'psyllium', time: '6:00', label: 'Psyllium in a full glass of water' },
+      { id: 'psyllium', time: '6:00', label: 'Psyllium in a full glass of water', days: [2, 5] },
       { id: 'night', time: 'Night', label: 'Soak almonds for tomorrow' },
     ],
     office: [
       { id: 'supps', time: '7:30', label: 'Multivitamin + CoQ10' },
+      { id: 'creatine', time: '7:30', label: 'Creatine 5 g in a full glass of water' },
       { id: 'walk', time: '12:10', label: 'Walk', kind: 'walk' },
       { id: 'snack', time: '3:00', label: 'Snack: curd and fruit, roasted chana, or a boiled egg' },
-      { id: 'psyllium', time: '6:00', label: 'Psyllium in a full glass of water' },
+      { id: 'psyllium', time: '6:00', label: 'Psyllium in a full glass of water', days: [2, 5] },
       { id: 'night', time: 'Night', label: 'Pack for tomorrow: eggs, almonds, fruit, shake kit, snack, water bottle' },
     ],
     weekend: [
       { id: 'supps', time: 'Morning', label: 'Multivitamin + CoQ10' },
+      { id: 'creatine', time: 'Morning', label: 'Creatine 5 g in a full glass of water' },
       { id: 'long-walk', time: 'Daytime', label: 'Long walk', kind: 'walk' },
       { id: 'prep', time: 'Daytime', label: 'Sunday prep', kind: 'prep', days: [0] },
-      { id: 'psyllium', time: '6:00', label: 'Psyllium in a full glass of water' },
+      { id: 'psyllium', time: '6:00', label: 'Psyllium in a full glass of water', days: [2, 5] },
     ],
   },
 
@@ -129,7 +132,7 @@ export const SEED = {
         { id: 'kb-row', name: '5 rows', cue: 'Hinge forward with a flat back and pull the bell to your belly.' },
         { id: 'kb-clean', name: '5 cleans', cue: 'Keep the bell close to your body and let your hips do the lifting.' },
         { id: 'kb-swing', name: '5 swings', cue: 'Push your hips back, then snap them forward. Arms just guide the bell.' },
-        { id: 'kb-squat', name: '5 goblet squats', cue: 'Bell at your chest, sit down between your knees, chest tall.' },
+        { id: 'kb-squat', name: '5 goblet squats', cue: 'Bell at your chest, sit back onto the bench with control, then stand up.' },
         { id: 'kb-curl', name: '5 bicep curls', cue: 'Elbows stay by your sides. Lift and lower slowly.' },
         { id: 'kb-tri', name: '5 tricep extensions', cue: 'Bell behind your head, elbows pointing forward, press straight up.' },
         { id: 'kb-pull', name: '5 pullovers', cue: 'Lie back, arms nearly straight, lower the bell only as far as feels easy.' },
@@ -150,21 +153,20 @@ export const SEED = {
       ],
     },
     {
-      id: 'barbell',
-      name: 'Barbell basics',
+      id: 'dumbbell',
+      name: 'Dumbbell basics',
       kind: 'strength',
-      note: 'Start light. Good reps matter more than the number on the bar.',
-      reminder: 'One set each counts. Barbell?',
+      note: 'Start light. Good reps matter more than the number on the dumbbell.',
+      reminder: 'One set each counts. Dumbbells?',
       sizes: {
         quick: '1 set of 8–10 each',
         standard: '2 sets of 8–10 each',
-        full: '3 sets of 8–10 each, plus a plank',
+        full: '3 sets of 8–10 each',
       },
       exercises: [
-        { id: 'bb-squat', name: 'Squat', cue: 'Feet shoulder-width, sit back and down, knees follow your toes.', track: 'weight' },
-        { id: 'bb-bench', name: 'Bench press', cue: 'Feet planted, lower the bar to mid-chest with control, press up.', track: 'weight' },
-        { id: 'bb-row', name: 'Barbell row', cue: 'Flat back, hinge at the hips, pull the bar to your lower ribs.', track: 'weight' },
-        { id: 'bb-plank', name: 'Plank', cue: 'Elbows under shoulders, squeeze your glutes, breathe steadily.', only: ['full'] },
+        { id: 'db-curl', name: 'Bicep curls', cue: 'Elbows stay by your sides. Lift and lower slowly.', track: 'weight' },
+        { id: 'db-lateral', name: 'Side lifts', cue: 'Soft elbows, lift out to shoulder height, lower slowly.', track: 'weight' },
+        { id: 'db-squat', name: 'Bench squats', cue: 'Sit back onto the bench with control, then stand up. No lower than the bench.', track: 'weight' },
       ],
     },
     {
@@ -209,6 +211,7 @@ export const PLAN = {
     'Soak almonds',
   ],
   psylliumRules: [
+    'Tuesdays and Fridays',
     '1 tsp in at least 250 ml of water',
     'Drink it straight away, before it thickens',
     'Never take it dry',
@@ -243,8 +246,9 @@ export const PLAN = {
 export const REMINDERS = [
   { id: 'water-am', title: 'Water break. A glass now?', time: '10:00', days: 'weekdays' },
   { id: 'water-pm', title: 'Afternoon water. One more glass', time: '14:00', days: 'weekdays' },
-  { id: 'psyllium', title: 'Psyllium time. Full glass of water', time: '18:00', days: 'daily' },
+  { id: 'psyllium', title: 'Psyllium time. Full glass of water', time: '18:00', days: [2, 5] },
   { id: 'workout', time: 'rhythm.workout', days: 'workout' },
+  { id: 'checkin', title: 'Steady check-in. Have you ticked off today?', time: '20:30', days: 'daily' },
   { id: 'night', title: 'Soak almonds, pack for tomorrow', time: '21:00', days: 'daily' },
   { id: 'lights', title: 'Start winding down for lights out', time: '21:15', days: 'daily' },
   { id: 'weighin', title: 'Weigh-in morning. Just one number', time: '07:00', days: 'weighin' },

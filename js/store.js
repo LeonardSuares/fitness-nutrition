@@ -3,7 +3,7 @@ import { SEED } from '../data/seed.js';
 
 const KEY = 'steady.data.v1';
 const BACKUP = 'steady.backup.v';   // + the schema number the copy was taken at
-export const SCHEMA = 3;
+export const SCHEMA = 4;
 
 export let S = null;
 
@@ -53,6 +53,29 @@ const MIGRATIONS = {
       const c = day.checks || {};
       if (!day.meals && (c.breakfast || c.lunch || c.dinner)) day.meals = [c.breakfast ? 1 : 0, c.lunch ? 1 : 0, c.dinner ? 1 : 0];
     }
+  },
+  // 3 → 4: creatine daily, psyllium on Tuesday and Friday, dumbbells in place
+  // of the barbell, and the bike as the office-day bonus. Only the plan items
+  // named here change; other edits made on the phone are kept.
+  3(d) {
+    const c = d.config;
+    for (const [k, list] of Object.entries(c.checklists || {})) {
+      for (const it of list) if (it.id === 'psyllium') it.days = [2, 5];
+      const item = SEED.checklists[k]?.find((it) => it.id === 'creatine');
+      if (item && !list.some((it) => it.id === 'creatine')) {
+        list.splice(list.findIndex((it) => it.id === 'supps') + 1, 0, clone(item));
+      }
+    }
+    const works = c.workouts || [];
+    const dumbbell = clone(SEED.workouts.find((w) => w.id === 'dumbbell'));
+    const at = works.findIndex((w) => w.id === 'barbell');
+    if (!works.some((w) => w.id === 'dumbbell')) {
+      if (at >= 0) works.splice(at, 1, dumbbell); else works.push(dumbbell);
+    }
+    const squat = works.find((w) => w.id === 'kettlebell')?.exercises.find((x) => x.id === 'kb-squat');
+    if (squat) squat.cue = SEED.workouts.find((w) => w.id === 'kettlebell').exercises.find((x) => x.id === 'kb-squat').cue;
+    for (const p of c.weeklyPlan || []) if (['barbell', 'kettlebell'].includes(p.workout)) p.workout = 'dumbbell';
+    if (c.officeBonus === 'kettlebell') c.officeBonus = 'bike';
   },
 };
 

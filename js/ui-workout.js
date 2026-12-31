@@ -58,7 +58,7 @@ export function render() {
     `<button class="chip" data-act="pick" data-id="${esc(x.id)}" aria-pressed="${x.id === dr.workoutId}">${esc(x.name)}</button>`).join('');
 
   const planLine = plan.office
-    ? `Office day: a walk is the plan.${plan.bonus ? ` One round of ${esc(plan.bonus.name.toLowerCase())} is an optional bonus.` : ''}`
+    ? `Office day: a walk is the plan.${plan.bonus ? ` ${esc(plan.bonus.name)} is an optional bonus.` : ''}`
     : plan.workout ? `Planned today: ${esc(plan.workout.name)}.`
     : 'Rest day. Nothing planned, and that is part of the plan.';
 
