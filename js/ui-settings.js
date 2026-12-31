@@ -1,10 +1,11 @@
 import { S, save, exportJSON, importJSON, reloadSeed } from './store.js';
-import { esc, render as rerender, commit, toast, deliverFile } from './core.js';
+import { esc, render as rerender, commit, toast, deliverFile, themeId, seasonal } from './core.js';
 import { DAY_NAMES, todayISO, daysBetween, savingsTarget, SIZES, SIZE_LABEL } from './logic.js';
 import { reminderList, buildICS } from './ics.js';
+import { THEMES } from '../data/look.js';
 import { RSV_NOTICE, SAINTS } from '../data/faith.js';
 
-let page = 'main';        // main | goals | learning | checklist | plan | workouts | workout | reminders
+let page = 'main';        // main | goals | learning | checklist | plan | workouts | workout | reminders | look
 let next = null;          // page to land on when the tab is next opened
 let listKey = 'home';     // which checklist is being edited
 let wid = null;           // which workout is being edited
@@ -30,6 +31,8 @@ function main() {
 
   return `
     <header class="head"><div><p class="eyebrow">Make it yours</p><h1>Settings</h1></div></header>
+
+    <section class="card list">${nav('look', '🎨 Colours and emojis')}</section>
 
     <section class="card">
       <h2>Usual office days</h2>
@@ -61,7 +64,6 @@ function main() {
       <label class="switch"><input type="checkbox" data-chg="mot" data-key="quotes" ${c.motivation.quotes ? 'checked' : ''}><span>Encouraging lines</span></label>
       <label class="switch"><input type="checkbox" data-chg="mot" data-key="verses" ${c.motivation.verses ? 'checked' : ''}><span>Scripture verses</span></label>
       <label class="switch"><input type="checkbox" data-chg="mot" data-key="saint" ${c.motivation.saint !== false ? 'checked' : ''}><span>Saint of the month</span></label>
-      <label class="switch"><input type="checkbox" data-chg="mot" data-key="season" ${c.motivation.season !== false ? 'checked' : ''}><span>Colour by the liturgical season</span></label>
     </section>
 
     <section class="card">
@@ -276,6 +278,22 @@ function workout() {
     ${['walk'].includes(w.id) ? '' : '<button class="btn ghost small" data-act="delW">Remove this workout</button>'}`;
 }
 
+function look() {
+  const now = themeId();
+  const tiles = THEMES.map((t) => `
+    <button class="theme" data-act="theme" data-theme="${t.id}" aria-pressed="${t.id === now}">
+      <span class="mini" aria-hidden="true"><i></i><b></b></span><span class="name">${esc(t.name)}</span>
+    </button>`).join('');
+  return `${back('Colours and emojis')}
+    <section class="card"><h2>Theme</h2><div class="themes">${tiles}</div></section>
+    <section class="card">
+      <label class="switch"><input type="checkbox" data-chg="season" ${seasonal() ? 'checked' : ''}><span>Let the Church season choose the button colour</span></label>
+      <label class="switch"><input type="checkbox" data-chg="emoji" ${S.config.appearance.emoji !== false ? 'checked' : ''}><span>Show emojis</span></label>
+      <label class="switch"><input type="checkbox" data-chg="cheer" ${S.config.appearance.cheer !== false ? 'checked' : ''}><span>Cheers and fireworks when I tick things</span></label>
+    </section>
+    <p class="muted pad">Themes follow your phone’s light or dark mode. Midnight is always dark.</p>`;
+}
+
 function reminders() {
   const list = reminderList(S);
   const rows = list.map((r) => `
@@ -304,7 +322,7 @@ function reminders() {
 }
 
 export function render() {
-  return { main, goals, learning, checklist, plan, workouts, workout, reminders }[page]();
+  return { main, goals, learning, checklist, plan, workouts, workout, reminders, look }[page]();
 }
 
 // ── actions ──────────────────────────────────────────────────────────────────
@@ -313,6 +331,7 @@ const swap = (arr, i, by) => { const j = i + by; if (j < 0 || j >= arr.length) r
 const redo = () => { save(); rerender(); };
 
 export const actions = {
+  theme(el) { S.config.appearance.theme = el.dataset.theme; redo(); },
   page(el) { page = el.dataset.page; rerender(); window.scrollTo(0, 0); },
   office(el) {
     const d = Number(el.dataset.d), a = S.config.officeDays;
@@ -384,7 +403,13 @@ export const changes = {
   },
   stretchDecision(el) { S.config.goals.finance.stretch.decision = el.value; save(); },
   learn(el) { S.config.goals.learning[el.dataset.i][el.dataset.f] = el.value.trim(); save(); },
-  mot(el) { S.config.motivation[el.dataset.key] = el.checked; save(); if (el.dataset.key === 'season') rerender(); },
+  mot(el) { S.config.motivation[el.dataset.key] = el.checked; save(); },
+  season(el) {
+    if (themeId() === 'classic') S.config.motivation.season = el.checked; else S.config.appearance.season = el.checked;
+    redo();
+  },
+  cheer(el) { S.config.appearance.cheer = el.checked; save(); },
+  emoji(el) { S.config.appearance.emoji = el.checked; redo(); },
   item(el) { S.config.checklists[listKey][el.dataset.i][el.dataset.f] = el.value.trim(); save(); },
   planDay(el) {
     S.config.weeklyPlan[el.dataset.d] = el.value ? { workout: el.value } : { workout: null, rest: true };

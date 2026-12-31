@@ -66,6 +66,10 @@ export const SEED = {
 
   motivation: { quotes: true, verses: true, saint: true, season: true },
 
+  // `season`: let the Church season choose the accent in themes other than
+  // Classic (Classic uses motivation.season above).
+  appearance: { theme: 'classic', emoji: true, season: false, cheer: true },
+
   // What an office day asks for: a walk, plus an optional bonus workout.
   officeBonus: 'bike',
 

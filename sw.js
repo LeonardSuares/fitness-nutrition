@@ -1,10 +1,10 @@
 // Offline support. Network first, so edits you deploy show up straight away;
 // the cached copy is used whenever the phone is offline.
-const CACHE = 'steady-v6';
+const CACHE = 'steady-v7';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'data/seed.js', 'data/motivation.js', 'data/faith.js', 'data/media.js',
-  'js/app.js', 'js/core.js', 'js/store.js', 'js/logic.js', 'js/score.js', 'js/share.js', 'js/faith.js', 'js/roadmap.js', 'js/ics.js',
+  'data/seed.js', 'data/motivation.js', 'data/faith.js', 'data/media.js', 'data/look.js',
+  'js/app.js', 'js/core.js', 'js/store.js', 'js/logic.js', 'js/score.js', 'js/share.js', 'js/faith.js', 'js/roadmap.js', 'js/plant.js', 'js/garden.js', 'js/cheer.js', 'js/fx.js', 'js/ics.js',
   'js/ui-today.js', 'js/ui-workout.js', 'js/ui-progress.js', 'js/ui-plan.js', 'js/ui-settings.js',
   'media/exercises/bodyweight-box-squat.webp',
   'media/exercises/dumbbell-curl.webp',

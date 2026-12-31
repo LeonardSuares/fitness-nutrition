@@ -136,10 +136,11 @@ export function importJSON(text) {
 }
 
 // Replace the plan (checklists, weekly plan, workouts) with the seed file,
-// keeping everything that was logged and the goals set on this phone.
+// keeping everything that was logged, the goals and the look set on this phone.
 export function reloadSeed() {
-  const { goals } = S.config;
+  const { goals, appearance } = S.config;
   S.config = clone(SEED);
   S.config.goals = goals;
+  S.config.appearance = appearance;
   save();
 }

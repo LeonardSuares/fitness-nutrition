@@ -1,40 +1,79 @@
+/* Themes. Each value is light-dark(day, night), so a theme follows the phone's
+   light or dark setting; Midnight is always dark. To add a theme, add a block
+   here and its name to THEMES in data/look.js. */
+:root, [data-theme="classic"] {
+  --bg: light-dark(#f4f2ee, #161816);
+  --card: light-dark(#ffffff, #212421);
+  --text: light-dark(#2b2a28, #eceae5);
+  --muted: light-dark(#7a766f, #9c9a93);
+  --line: light-dark(#e7e3dc, #2f332f);
+  --accent: light-dark(#55806f, #8fbba9);
+  --accent-soft: light-dark(#e4ede8, #2a3631);
+  --on-accent: light-dark(#ffffff, #14201b);
+  --top: light-dark(#f4f2ee, #161816);
+  --end: light-dark(#f4f2ee, #161816);
+}
 :root {
-  --bg: #f4f2ee;
-  --card: #ffffff;
-  --text: #2b2a28;
-  --muted: #7a766f;
-  --line: #e7e3dc;
-  --accent: #55806f;
-  --accent-soft: #e4ede8;
-  --on-accent: #ffffff;
-  --shadow: 0 1px 2px rgba(40, 36, 30, .05);
+  --shadow: 0 1px 2px light-dark(rgba(40, 36, 30, .05), transparent);
   --radius: 18px;
   --tab-h: 62px;
   color-scheme: light dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161816;
-    --card: #212421;
-    --text: #eceae5;
-    --muted: #9c9a93;
-    --line: #2f332f;
-    --accent: #8fbba9;
-    --accent-soft: #2a3631;
-    --on-accent: #14201b;
-    --shadow: none;
-  }
+[data-theme="ocean"] {
+  --bg: light-dark(#e3f1fa, #0c1b24);
+  --card: light-dark(#ffffff, #142833);
+  --text: light-dark(#12303f, #e4f1f7);
+  --muted: light-dark(#486473, #9ab5c2);
+  --line: light-dark(#cde2ef, #21404f);
+  --accent: light-dark(#08608f, #66c3ee);
+  --accent-soft: light-dark(#d9edf9, #173a4b);
+  --on-accent: light-dark(#ffffff, #062230);
+  --top: light-dark(#bfe3f7, #113043);
+  --end: light-dark(#d5f3ea, #0c2224);
+}
+[data-theme="sunrise"] {
+  --bg: light-dark(#fff0e6, #211512);
+  --card: light-dark(#ffffff, #2f1f1a);
+  --text: light-dark(#3d2620, #f8e9e2);
+  --muted: light-dark(#765446, #c6a89c);
+  --line: light-dark(#f5dccd, #49322a);
+  --accent: light-dark(#aa3620, #ff9b7d);
+  --accent-soft: light-dark(#ffe6dc, #4a2a20);
+  --on-accent: light-dark(#ffffff, #33120a);
+  --top: light-dark(#ffd3b8, #3a1f1a);
+  --end: light-dark(#ffe8c2, #2a1d10);
+}
+[data-theme="forest"] {
+  --bg: light-dark(#e6f3e2, #0f1a12);
+  --card: light-dark(#ffffff, #19281c);
+  --text: light-dark(#1d3322, #e6f2e6);
+  --muted: light-dark(#4c654f, #9fb8a2);
+  --line: light-dark(#cfe5c9, #2a4030);
+  --accent: light-dark(#206a31, #7fd08f);
+  --accent-soft: light-dark(#dcf1da, #1f3d27);
+  --on-accent: light-dark(#ffffff, #0b2412);
+  --top: light-dark(#bfe5b8, #16301d);
+  --end: light-dark(#f3f5cf, #1c2210);
+}
+[data-theme="midnight"] {
+  --bg: #0e1530;
+  --card: #1a2347;
+  --text: #e9ecfb;
+  --muted: #a9b2d6;
+  --line: #2e3965;
+  --accent: #a5b4ff;
+  --accent-soft: #2a3568;
+  --on-accent: #111a40;
+  --top: #1c2560;
+  --end: #22164a;
+  color-scheme: dark;
 }
 
-/* The liturgical season tints the accent. Ordinary Time keeps the green above. */
-:root[data-season="violet"] { --accent: #73608c; --accent-soft: #ebe6f1; }
-:root[data-season="gold"] { --accent: #876a24; --accent-soft: #f2ecdc; }
-:root[data-season="red"] { --accent: #a14e3c; --accent-soft: #f4e4df; }
-@media (prefers-color-scheme: dark) {
-  :root[data-season="violet"] { --accent: #b7a6cf; --accent-soft: #312c39; --on-accent: #1b1722; }
-  :root[data-season="gold"] { --accent: #d6b872; --accent-soft: #37321f; --on-accent: #1f1a0c; }
-  :root[data-season="red"] { --accent: #e1937f; --accent-soft: #3a2a25; --on-accent: #231410; }
-}
+/* The liturgical season can choose the accent. Ordinary Time is green. */
+:root[data-season="green"] { --accent: light-dark(#55806f, #8fbba9); --accent-soft: light-dark(#e4ede8, #2a3631); --on-accent: light-dark(#ffffff, #14201b); }
+:root[data-season="violet"] { --accent: light-dark(#73608c, #b7a6cf); --accent-soft: light-dark(#ebe6f1, #312c39); --on-accent: light-dark(#ffffff, #1b1722); }
+:root[data-season="gold"] { --accent: light-dark(#876a24, #d6b872); --accent-soft: light-dark(#f2ecdc, #37321f); --on-accent: light-dark(#ffffff, #1f1a0c); }
+:root[data-season="red"] { --accent: light-dark(#a14e3c, #e1937f); --accent-soft: light-dark(#f4e4df, #3a2a25); --on-accent: light-dark(#ffffff, #231410); }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
@@ -44,6 +83,11 @@ body {
   color: var(--text);
   font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overscroll-behavior-y: none;
+}
+/* A soft wash of colour behind everything. It stays put while the page scrolls. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--top) linear-gradient(180deg, var(--top), var(--bg) 45%, var(--end));
 }
 [hidden] { display: none !important; }
 
@@ -93,7 +137,10 @@ button { cursor: pointer; border: 0; background: none; padding: 0; text-align: i
 .quote blockquote { margin: 0; font-family: Georgia, "Iowan Old Style", serif; font-size: 18px; line-height: 1.5; }
 .quote figcaption { color: var(--muted); font-size: 14px; margin-top: 4px; }
 
-.streak { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; margin: 0 4px 12px; }
+.streak { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 4px; color: var(--muted); font-size: 15px; margin: 0 0 12px; }
+.streak > span:nth-child(2) { flex: 1; }
+.streak .sprig { font-size: 26px; line-height: 1; }
+.streak .see { display: block; color: var(--accent); font-weight: 600; }
 .streak .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .nudge { margin: 0 4px 14px; font-size: 15px; }
 
@@ -201,7 +248,7 @@ div.row:active { opacity: 1; }
 .rpath::before { content: ""; position: absolute; left: 17px; top: 14px; bottom: 30px; width: 3px; border-radius: 2px; background: var(--line); }
 .rq { position: relative; display: flex; gap: 12px; padding: 0 0 7px; }
 .rq .node { flex: none; position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-  font-weight: 700; font-size: 15px; color: #fff; background: var(--q); }
+  font-weight: 700; font-size: 15px; color: light-dark(#fff, #161816); background: var(--q); }
 .rq.now .node { box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--q); }
 .rq p { margin: 0; }
 .rq-title { font-size: 17px; line-height: 1.3; }
@@ -209,11 +256,8 @@ div.row:active { opacity: 1; }
 .rq-targets { font-size: 14px; }
 .head.tight { margin-bottom: 10px; }
 .here { font-size: 12px; font-weight: 600; color: var(--q); background: color-mix(in srgb, var(--q) 14%, transparent); border-radius: 999px; padding: 2px 8px; margin-left: 4px; white-space: nowrap; }
-.t-green { --q: #55806f; } .t-violet { --q: #73608c; } .t-gold { --q: #876a24; } .t-red { --q: #a14e3c; }
-@media (prefers-color-scheme: dark) {
-  .t-green { --q: #8fbba9; } .t-violet { --q: #b7a6cf; } .t-gold { --q: #d6b872; } .t-red { --q: #e1937f; }
-  .rq .node { color: #161816; }
-}
+.t-green { --q: light-dark(#55806f, #8fbba9); } .t-violet { --q: light-dark(#73608c, #b7a6cf); }
+.t-gold { --q: light-dark(#876a24, #d6b872); } .t-red { --q: light-dark(#a14e3c, #e1937f); }
 .rgoals { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding: 10px 14px; margin-bottom: 10px; }
 .rgoals div { display: flex; flex-direction: column; font-size: 14px; line-height: 1.3; min-width: 0; }
 .rgoals div .muted { font-size: 12px; }
@@ -340,7 +384,7 @@ ul.bullets li, ol.steps li { padding: 5px 0; }
 }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-.overlay { position: fixed; inset: 0; z-index: 30; background: var(--bg); display: grid; place-items: center; padding: 24px; animation: fade .3s ease both; }
+.overlay { position: fixed; inset: 0; z-index: 30; background: var(--bg); display: grid; place-items: center; padding: 24px; overflow-y: auto; animation: fade .3s ease both; }
 .overlay-card { width: 100%; max-width: 420px; text-align: center; }
 .overlay-card h2 { font-size: 26px; margin: 18px 0 12px; }
 .overlay-quote { font-family: Georgia, "Iowan Old Style", serif; font-size: 18px; margin: 0 0 22px; }
@@ -367,3 +411,55 @@ ul.bullets li, ol.steps li { padding: 5px 0; }
 .clip { margin: 0 18px 14px; }
 .clip img { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; border-radius: 14px; background: #eef1ee; }
 .clip figcaption { max-width: 320px; margin: 8px auto 0; font-size: 14px; color: var(--muted); }
+
+/* emojis and the theme picker */
+.emo { font-style: normal; margin-right: 7px; }
+.meal .m-emo { font-size: 20px; line-height: 1.2; }
+.spark.party { background: none; font-size: 30px; }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.theme { color: var(--text); border-radius: 16px; padding: 12px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--top), var(--bg) 60%, var(--end)); }
+.theme[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+.theme .mini { display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+.theme .mini i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); flex: none; }
+.theme .mini b { height: 7px; border-radius: 4px; background: var(--line); flex: 1; }
+.theme .name { font-weight: 600; font-size: 15px; }
+
+/* sparkles and fireworks */
+.fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+#toast { z-index: 50; }
+
+/* the garden pop-up */
+.garden h2 { margin-top: 0; }
+.scene { border-radius: 24px; overflow: hidden; margin-bottom: 14px; }
+.scene svg { display: block; width: 100%; max-height: 46vh; }
+.garden .pace { margin-bottom: 4px; }
+.shelf { display: flex; gap: 8px; overflow-x: auto; margin: 12px 0; padding: 4px; }
+.shelf button { flex: none; width: 74px; padding: 6px 4px; border-radius: 14px; background: var(--card); color: var(--muted); font-size: 13px; text-align: center; }
+.shelf button[aria-pressed="true"] { outline: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
+.shelf svg { display: block; width: 100%; height: 78px; }
+.peek { text-align: center; }
+.peek input:not([type=checkbox]) { -webkit-appearance: auto; appearance: auto; padding: 0; border: 0; background: none; min-height: 36px; accent-color: var(--accent); }
+.p-sky-a { stop-color: light-dark(#9fd8f7, #131a45); } .p-sky-b { stop-color: light-dark(#f3fbe9, #3a3a72); }
+.p-sun { fill: light-dark(#ffd65c, #f4efd2); }
+.p-star { fill: light-dark(transparent, #fff); }
+.p-cloud { fill: light-dark(#fff, #55588f); opacity: .85; }
+.p-hill { fill: light-dark(#9fd28a, #2b5344); } .p-hill.far { fill: light-dark(#c2e4ae, #26405a); }
+.p-pot { fill: #c96f4a; } .p-rim { fill: #de855d; } .p-soil { fill: #5a3b2a; } .p-seed { fill: #d9a066; }
+.p-stemfill { fill: #4c9a4e; } 
+.p-leaf { fill: #5fb85c; } .p-leaf.lo { fill: #4da552; }
+.p-wing { fill: #ff9f45; } .p-body { stroke: #5b3416; stroke-width: 2.4; stroke-linecap: round; }
+.live .p-grow { animation: p-grow 1.1s cubic-bezier(.2, .9, .3, 1.15) both; }
+.live .p-bend { animation: p-bend 4.2s ease-in-out infinite alternate; }
+.live .p-bough { animation: p-bough 3.1s ease-in-out infinite alternate; }
+.live .p-cloud { animation: p-drift 14s ease-in-out infinite alternate; }
+.live .p-fly { animation: p-fly 9s ease-in-out infinite; }
+.live .p-wing { animation: p-flap .28s ease-in-out infinite alternate; }
+.settled .p-grow { animation: none; }
+@keyframes p-grow { from { transform: scale(.15); } to { transform: scale(1); } }
+@keyframes p-bend { from { transform: skewX(3deg); } to { transform: skewX(-4.5deg); } }
+@keyframes p-bough { from { transform: rotate(-1.4deg); } to { transform: rotate(1.8deg); } }
+@keyframes p-drift { from { transform: translateX(-16px); } to { transform: translateX(22px); } }
+@keyframes p-flap { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
+@keyframes p-fly { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(34px, -26px); } 50% { transform: translate(70px, 4px); } 75% { transform: translate(26px, 24px); } }
+@media (prefers-reduced-motion: reduce) { .plant.live * { animation: none !important; } }

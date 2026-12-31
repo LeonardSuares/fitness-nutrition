@@ -2,6 +2,7 @@
 import { S, save } from './store.js';
 import { awardBadges, RISE_VERSE, todayISO } from './logic.js';
 import { season } from './faith.js';
+import { THEMES, EMOJI } from '../data/look.js';
 
 const mods = {};
 let tab = 'today';
@@ -13,10 +14,29 @@ export function register(name, mod) { mods[name] = mod; }
 
 function current() { return S.meta.firstRunDone ? mods[tab] : mods.welcome; }
 
+// The emoji for an item, ready to sit before its label; '' when turned off.
+export const emo = (id, cls = 'emo') =>
+  S.config.appearance?.emoji !== false && Object.hasOwn(EMOJI, id) ? `<span class="${cls}" aria-hidden="true">${EMOJI[id]}</span>` : '';
+
+// The same emoji as plain text, for messages.
+export const emoText = (id) =>
+  S.config.appearance?.emoji !== false && Object.hasOwn(EMOJI, id) ? `${EMOJI[id]} ` : '';
+
+export const themeId = () => THEMES.find((t) => t.id === S.config.appearance?.theme)?.id || 'classic';
+export const seasonal = () =>
+  themeId() === 'classic' ? S.config.motivation?.season !== false : !!S.config.appearance.season;
+
+function applyLook() {
+  const root = document.documentElement;
+  root.dataset.theme = themeId();
+  root.dataset.season = seasonal() ? season(todayISO()).tint || 'green' : '';
+  const top = getComputedStyle(document.body, '::before').backgroundColor;
+  for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = top;
+}
+
 export function render() {
   const first = !S.meta.firstRunDone;
-  // The liturgical season tints the accent colour, unless turned off.
-  document.documentElement.dataset.season = S.config.motivation?.season === false ? '' : season(todayISO()).tint;
+  applyLook();
   document.getElementById('tabs').hidden = first;
   document.getElementById('view').innerHTML = current().render();
   for (const b of document.querySelectorAll('#tabs button')) {
@@ -98,5 +118,6 @@ export function init() {
     if (el) current().changes?.[el.dataset.chg]?.(el, e);
   };
   document.addEventListener('change', onChange);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyLook);
   render();
 }

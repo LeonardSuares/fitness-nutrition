@@ -1,5 +1,5 @@
 import { S } from './store.js';
-import { esc, commit, go, toast } from './core.js';
+import { esc, commit, go, toast, emo } from './core.js';
 import {
   todayISO, addDays, dayType, checklistFor, getDay, motivation, fmtDate, weighInDue, savingsTarget,
   coreFor, mealName, waterGlasses, dinnerFor, showedUpThisMonth, timeText,
@@ -12,6 +12,9 @@ import { startWorkout } from './ui-workout.js';
 import { season, saintFor, readingPace, paceBook } from './faith.js';
 import { BOOKS, NT_START } from '../data/faith.js';
 import { overlay, closeOverlay } from './core.js';
+import { beforeTap, cheer } from './cheer.js';
+import { openGarden } from './garden.js';
+import { plantStage } from './plant.js';
 
 let extrasOpen = false;
 let saintOpen = false;
@@ -60,7 +63,7 @@ const litres = (glasses) => (glasses * 0.25).toFixed(2).replace(/\.?0+$/, '');
 const MEAL_STATE = ['Tap when eaten', 'Eaten · protein?', 'With protein'];
 
 const box = '<span class="box" aria-hidden="true"></span>';
-const text = (it) => `<span class="row-text">${it.time ? `<span class="time">${esc(it.time)}</span>` : ''}<span class="lbl">${esc(it.label)}</span>${it.cue ? `<span class="cue">${esc(it.cue)}</span>` : ''}</span>`;
+const text = (it) => `<span class="row-text">${it.time ? `<span class="time">${esc(it.time)}</span>` : ''}<span class="lbl">${emo(it.id)}${esc(it.label)}</span>${it.cue ? `<span class="cue">${esc(it.cue)}</span>` : ''}</span>`;
 
 function coreRow(it, d, day) {
   if (it.id === 'scripture') {
@@ -81,7 +84,7 @@ function coreRow(it, d, day) {
   if (it.id === 'meals') {
     const tiles = it.meals.map((m, i) => `
       <button class="meal s${m}" data-act="meal" data-i="${i}" aria-label="${esc(mealName(i))}: ${MEAL_STATE[m]}">
-        <span class="m-name">${esc(mealName(i))}</span><span class="m-state">${MEAL_STATE[m]}</span>
+        ${emo(`meal${i}`, 'm-emo')}<span class="m-name">${esc(mealName(i))}</span><span class="m-state">${MEAL_STATE[m]}</span>
       </button>`).join('');
     const protein = it.meals.filter((m) => m === 2).length;
     return `
@@ -184,7 +187,7 @@ export function render() {
 
   const extraRows = extras.map((it) => `
     <button class="row ${it.done ? 'done' : ''}" data-act="tick" data-id="${esc(it.id)}" aria-pressed="${it.done}">
-      ${box}<span class="row-text"><span class="time">${esc(it.time || '')}</span><span class="lbl">${esc(it.label)}</span></span>
+      ${box}<span class="row-text"><span class="time">${esc(it.time || '')}</span><span class="lbl">${emo(it.id)}${esc(it.label)}</span></span>
       ${it.link ? '<span class="chev" aria-hidden="true">›</span>' : ''}
     </button>`).join('');
   const extrasDone = extras.filter((i) => i.done).length;
@@ -192,7 +195,7 @@ export function render() {
   return `
     <header class="head">
       <div>
-        <p class="eyebrow">${esc(fmtDate(d, { weekday: 'long' }))} · ${esc(season(d).name)}</p>
+        <p class="eyebrow">${esc(fmtDate(d, { weekday: 'long' }))} · ${esc(season(d).name)} ${emo(season(d).id)}</p>
         <h1>${esc(fmtDate(d, { day: 'numeric', month: 'long' }))}</h1>
       </div>
       ${toggle}
@@ -201,19 +204,20 @@ export function render() {
     ${quoteHTML(motivation(S, d, 0))}
     ${saintHTML(d)}
 
-    <p class="streak"><span class="dot"></span>${shown ? `Showed up ${shown} ${shown === 1 ? 'day' : 'days'} in ${esc(month)}` : 'Any tap today counts'}</p>
+    <button class="streak" data-act="garden">${emo(plantStage(shown), 'sprig') || '<span class="dot"></span>'}
+      <span>${shown ? `Showed up ${shown} ${shown === 1 ? 'day' : 'days'} in ${esc(month)}` : 'Any tap today counts'}<span class="see">See your plant</span></span><span class="chev" aria-hidden="true">›</span></button>
     ${cards}
     ${savingsTarget(S) ? '' : `<button class="card link-card" data-act="goals"><span>Your ${esc(S.config.goals.year)} plan is in. Add your savings targets.</span><span class="chev">›</span></button>`}
-    ${weighInDue(S, d) ? `<button class="card link-card" data-act="tab" data-tab="progress"><span>Weigh-in morning. Just one number.</span><span class="chev">›</span></button>` : ''}
+    ${weighInDue(S, d) ? `<button class="card link-card" data-act="tab" data-tab="progress"><span>${emo('weighIn')}Weigh-in morning. Just one number.</span><span class="chev">›</span></button>` : ''}
     ${askLights ? `
       <section class="card ask">
-        <p><strong>Lights out by ${esc(timeText(S.config.goals.rhythm.lightsOut))} last night?</strong></p>
+        <p><strong>${emo('lights')}Lights out by ${esc(timeText(S.config.goals.rhythm.lightsOut))} last night?</strong></p>
         <div class="btn-row">
           <button class="btn soft" data-act="lastNight" data-v="1">Yes</button>
           <button class="btn ghost" data-act="lastNight" data-v="0">Not last night</button>
         </div>
       </section>` : ''}
-    ${allDone ? `<div class="card celebrate"><span class="spark" aria-hidden="true">✓</span><div><strong>All six, done.</strong><br>A good day, quietly kept.</div></div>` : ''}
+    ${allDone ? `<div class="card celebrate">${emo('party', 'spark party') || '<span class="spark" aria-hidden="true">✓</span>'}<div><strong>All six, done.</strong><br>A good day, quietly kept.</div></div>` : ''}
 
     <section class="card list">${core.map((it) => coreRow(it, d, day)).join('')}</section>
 
@@ -228,6 +232,7 @@ export function render() {
 }
 
 export const actions = {
+  garden(el) { openGarden(el.dataset.ym); },
   goals() { openOn('goals'); go('settings'); },
   saint() { saintOpen = !saintOpen; commit({ quiet: true }); },
   picker() { overlay(pickerHTML(todayISO())); },
@@ -255,8 +260,10 @@ export const actions = {
     const d = todayISO();
     const day = getDay(S, d);
     const id = el.dataset.id;
-    if (day.checks[id]) delete day.checks[id]; else day.checks[id] = true;
-    commit();
+    const tap = beforeTap(el), ticked = !day.checks[id];
+    if (ticked) day.checks[id] = true; else delete day.checks[id];
+    const fresh = commit();
+    if (ticked) cheer(id, tap, { fresh });
     if (id === 'workout' && !day.checks.workout && coreFor(S, d)[0].done) toast('Still counted: a session or walk is logged today');
   },
   openWorkout() {
@@ -266,16 +273,20 @@ export const actions = {
   meal(el) {
     const day = getDay(S, todayISO());
     const i = Number(el.dataset.i);
+    const tap = beforeTap(el);
     const meals = (day.meals ||= []);
     while (meals.length <= i) meals.push(0);
     meals[i] = ((meals[i] || 0) + 1) % 3;
-    commit();
+    const fresh = commit();
+    if (meals[i]) cheer('meals', tap, { fresh, quiet: meals[i] === 1 });
   },
   water(el) {
     const i = Number(el.dataset.i);
     const day = getDay(S, todayISO());
-    day.water = day.water === i + 1 ? i : i + 1;
-    commit();
+    const before = day.water || 0, tap = beforeTap(el), goal = waterGlasses(S);
+    day.water = before === i + 1 ? i : i + 1;
+    const fresh = commit();
+    if (day.water > before) cheer('water', tap, { fresh, quiet: !(before < goal && day.water >= goal) });
   },
   lastNight(el) {
     getDay(S, addDays(todayISO(), -1)).checks.lights = el.dataset.v === '1';
@@ -289,8 +300,10 @@ export const actions = {
     if (!it) return;
     if (it.link === 'plan') return go('plan');
     const day = getDay(S, d);
-    if (day.checks[it.id]) delete day.checks[it.id]; else day.checks[it.id] = true;
+    const tap = beforeTap(el), ticked = !day.checks[it.id];
+    if (ticked) day.checks[it.id] = true; else delete day.checks[it.id];
     day.walk = items.some((i) => i.kind === 'walk' && day.checks[i.id]);
-    commit();
+    const fresh = commit();
+    if (ticked) cheer(it.id, tap, { fresh });
   },
 };

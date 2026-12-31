@@ -1,9 +1,10 @@
 import { S, save } from './store.js';
-import { esc, commit, overlay, render as rerender } from './core.js';
+import { esc, commit, overlay, emo, render as rerender } from './core.js';
 import {
   todayISO, planFor, workoutById, getDay, checklistFor, defaultSize, shouldSuggest, lastEntry,
   motivation, addDays, fmtDate, SIZES, SIZE_LABEL,
 } from './logic.js';
+import { beforeTap, cheer } from './cheer.js';
 import { MEDIA } from '../data/media.js';
 
 const FIELD = {
@@ -55,7 +56,7 @@ export function render() {
   const doneToday = S.sessions.filter((s) => s.date === d);
 
   const chips = S.config.workouts.map((x) =>
-    `<button class="chip" data-act="pick" data-id="${esc(x.id)}" aria-pressed="${x.id === dr.workoutId}">${esc(x.name)}</button>`).join('');
+    `<button class="chip" data-act="pick" data-id="${esc(x.id)}" aria-pressed="${x.id === dr.workoutId}">${emo(x.id)}${esc(x.name)}</button>`).join('');
 
   const planLine = plan.office
     ? `Office day: a walk is the plan.${plan.bonus ? ` ${esc(plan.bonus.name)} is an optional bonus.` : ''}`
@@ -131,7 +132,7 @@ function finishOverlay(w, fresh) {
     <svg class="done-anim" viewBox="0 0 80 80" aria-hidden="true">
       <circle cx="40" cy="40" r="34"/><path d="M25 41l10 10 20-22"/>
     </svg>
-    <h2>${esc(w.name)} done</h2>
+    <h2>${emo('party')}${esc(w.name)} done</h2>
     ${m ? `<p class="overlay-quote">${esc(m.text)}${m.ref ? `<br><span class="muted">${esc(m.ref)} (RSV-2CE)</span>` : ''}</p>` : ''}
     ${fresh.map((b) => `<p class="badge-new">${b.icon} New badge: ${esc(b.name)}</p>`).join('')}
     <button class="btn primary big-btn" data-act="closeOverlay">Done</button>`);
@@ -153,12 +154,13 @@ export const actions = {
   round() { const dr = draft(); dr.rounds++; dr.ticks = {}; save(); rerender(); },
   roundBack() { const dr = draft(); dr.rounds = Math.max(0, dr.rounds - 1); save(); rerender(); },
   snooze() { S.meta.snoozeSuggestUntil = addDays(todayISO(), 14); save(); rerender(); },
-  finish() {
+  finish(el) {
     const d = todayISO();
     const dr = draft();
     const w = workoutById(S, dr.workoutId);
     if (!w) return;
     const entries = Object.fromEntries(Object.entries(dr.entries).filter(([, v]) => v !== '' && v != null));
+    const tap = beforeTap(el);
     // If every exercise is ticked when finishing a circuit, that is a round too.
     const shown = w.exercises.filter((x) => !x.only || x.only.includes(dr.size));
     const rounds = w.rounds ? dr.rounds + (shown.every((x) => dr.ticks[x.id]) || dr.rounds === 0 ? 1 : 0) : 0;
@@ -173,6 +175,7 @@ export const actions = {
     S.draft = null;
     const fresh = commit({ quiet: true });
     finishOverlay(w, fresh);
+    cheer('workout', tap, { fresh, quiet: true });
   },
 };
 

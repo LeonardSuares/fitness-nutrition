@@ -39,6 +39,7 @@ Data belongs to the home-screen app, separately from Safari. Use **Settings → 
 | What | Where |
 | --- | --- |
 | 2027 goals (weight path, workouts a week, meals, water, savings, learning, Bible reading, daily rhythm, quarter themes) | In the app, **Settings → 2027 goals** and **Learning checklist**. Kept on the phone; savings amounts are never in this repo |
+| Theme and emojis | In the app, **Settings → Colours and emojis**. Colours are in `css/app.css`, emojis in `data/look.js` |
 | Extras, weekly workout plan, workouts and exercises, office days, weigh-in day | In the app, under **Settings** |
 | Starting values for all of the above | `SEED` in `data/seed.js` |
 | Dinner rotation, Sunday prep list, psyllium rules, protein cheat sheet, daily targets | `PLAN` in `data/seed.js` |
