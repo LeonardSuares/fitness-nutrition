@@ -51,6 +51,20 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden && todayISO() !== shownOn) { shownOn = todayISO(); render(); }
 });
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// Updates: look for a new version on opening and on coming back to the app, and
+// reload once when one takes over (unless something is being typed).
+if ('serviceWorker' in navigator) {
+  const sw = navigator.serviceWorker;
+  const updating = !!sw.controller;        // false on the very first visit
+  let reloaded = false;
+  sw.addEventListener('controllerchange', () => {
+    if (!updating || reloaded || document.activeElement?.matches('input, select')) return;
+    reloaded = true;
+    location.reload();
+  });
+  sw.register('sw.js').then((reg) => {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => {});
+}
 // Ask the browser to keep our data rather than evict it when space is short.
 navigator.storage?.persist?.();

@@ -1,6 +1,8 @@
 // Offline support. Network first, so edits you deploy show up straight away;
-// the cached copy is used whenever the phone is offline.
-const CACHE = 'steady-v7';
+// the cached copy is used whenever the phone is offline. GitHub Pages lets
+// browsers reuse files for 10 minutes without asking, which can hold back an
+// update, so every request here checks with the server first.
+const CACHE = 'steady-v8';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'data/seed.js', 'data/motivation.js', 'data/faith.js', 'data/media.js', 'data/look.js',
@@ -22,7 +24,7 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -37,7 +39,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
         return res;
